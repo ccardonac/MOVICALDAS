@@ -1,0 +1,65 @@
+site_name: MOVICALDAS
+site_description: Documentación de la aplicación académica de movilidad para Caldas, Antioquia
+site_url: https://ccardonac.github.io/MOVICALDAS/docs/
+repo_url: https://github.com/ccardonac/MOVICALDAS
+repo_name: ccardonac/MOVICALDAS
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+theme:
+  name: material
+  language: es
+  font: false
+  palette:
+    - scheme: default
+      primary: blue
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Activar tema oscuro
+    - scheme: slate
+      primary: blue
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Activar tema claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+plugins:
+  - search:
+      lang: es
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - fenced_code
+nav:
+  - Inicio: index.md
+  - Informe ejecutivo: informe.md
+  - Requisitos: requirements.md
+  - Arquitectura:
+    - Diseño del sistema: architecture/index.md
+    - Decisiones arquitectónicas: adr/index.md
+    - Diagramas editables: diagrams/index.md
+  - Referencia API: api/index.md
+  - Manuales:
+    - Descargar y consultar: manuals/index.md
+    - Manual de usuario: manuals/01-usuario.md
+    - Manual técnico y de código fuente: manuals/02-tecnico.md
+    - Instalación y configuración: manuals/03-instalacion.md
+    - Arquitectura de software: manuals/04-arquitectura.md
+    - Base de datos: manuals/05-base-datos.md
+    - Pruebas y aseguramiento de calidad: manuals/06-calidad.md
+    - Despliegue y mantenimiento: manuals/07-despliegue.md
+    - Guía de sustentación profesional: manuals/08-sustentacion.md
+  - Protección de datos:
+    - Privacidad: legal/privacidad.md
+    - Tratamiento de datos: legal/tratamiento.md
+    - Términos: legal/terminos.md
+    - Cookies: legal/cookies.md
+    - Autorización: legal/autorizacion.md
+    - Geolocalización: legal/geolocalizacion.md
+    - Conservación: legal/conservacion.md
+    - Revisión previa al piloto: legal/verificacion.md
