@@ -268,7 +268,7 @@ async function administration(resource='operators',offset=0) {
   }));
   if(!editor.isConnected)return;
   editor.innerHTML=`<div class="panel section-gap"><h2>${esc(label(resource))}</h2>
-    <label>Registro<select id="record">${crud?'<option value="">Crear registro</option>':''}${rows.map(r=>`<option value="${esc(r.id)}">${esc(r.name||r.code||r.label||r.description||r.route_id)} · ${esc(r.id)}</option>`).join('')}</select></label>
+    <label>Registro<select id="record">${crud?'<option value="">Crear registro</option>':''}${rows.map(r=>`<option value="${esc(r.id)}">${esc(r.name||r.code||r.label||r.description||r.route_id)} · ${esc(r.email||r.id)}</option>`).join('')}</select></label>
     <form id="edit-record"></form><p role="status"></p></div>`;
   function edit() {
     const row=rows.find(row=>row.id===$('record').value) || {};
