@@ -47,7 +47,9 @@ def local_servers(password: str) -> Iterator[tuple[str, str]]:
             database_url=f"sqlite:///{Path(tmp).as_posix()}/test.db",
             environment="test", public_origin=origin,
         ))
-        server = uvicorn.Server(uvicorn.Config(app, log_level="error"))
+        server = uvicorn.Server(
+            uvicorn.Config(app, log_level="error", timeout_keep_alive=1, timeout_graceful_shutdown=5)
+        )
         worker = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
         worker.start()
         threading.Thread(target=files.serve_forever, daemon=True).start()
@@ -63,7 +65,12 @@ def local_servers(password: str) -> Iterator[tuple[str, str]]:
             yield f"http://127.0.0.1:{files.server_port}/", origin + "/"
         finally:
             server.should_exit = True
-            worker.join(10)
+            # Windows exige que el servidor libere el archivo SQLite antes de
+            # que TemporaryDirectory pueda retirar los datos de esta prueba.
+            worker.join(25)
+            if worker.is_alive():
+                raise RuntimeError("El servidor no finalizó en el tiempo esperado.")
+            app.state.engine.dispose()
             files.shutdown()
 
 
@@ -238,6 +245,7 @@ def run(browser: Browser) -> None:
             print(page.locator('[role=status]:visible').all_inner_texts())
             raise
         finally:
+            page.goto("about:blank")
             page.close()
 
 
