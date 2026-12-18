@@ -1,5 +1,5 @@
 // Solo recursos de consulta. Las teselas, ubicaciones y cuentas quedan fuera de la caché.
-const version = 'movicaldas-demo-0.3.0-beta.1';
+const version = 'movicaldas-demo-0.3.0-beta.1-r2';
 const shell = [
   '.',
   'index.html',
@@ -32,17 +32,25 @@ self.addEventListener('activate', (event) =>
             .filter((key) => key.startsWith('movicaldas-demo-') && key !== version)
             .map((key) => caches.delete(key)),
         ),
-      ),
+      )
+      .then(() => self.clients.claim()),
   ),
 );
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET' || !shell.includes(event.request.url)) return;
+  // Una ruta como #mapa identifica una vista del mismo HTML. La clave de caché
+  // debe coincidir con la que se guardó al instalar la aplicación.
+  const url = new URL(event.request.url);
+  url.hash = '';
+  if (event.request.method !== 'GET' || !shell.includes(url.href)) return;
   event.respondWith(
     fetch(event.request)
       .then(async (response) => {
-        if (response.ok) await (await caches.open(version)).put(event.request, response.clone());
+        if (response.ok) {
+          const copy = response.clone();
+          await caches.open(version).then((cache) => cache.put(url.href, copy)).catch(() => {});
+        }
         return response;
       })
-      .catch(() => caches.match(event.request)),
+      .catch(() => caches.open(version).then((cache) => cache.match(url.href))),
   );
 });

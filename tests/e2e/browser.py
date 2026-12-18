@@ -135,6 +135,22 @@ def demonstration(page: Page, url: str) -> None:
     assert json.loads(item.value.path().read_text(encoding="utf8"))["answers"]["consent"]
 
 
+def offline_reload(page: Page) -> None:
+    """Verifica que la caché de consulta admita enlaces con fragmentos de sección."""
+    page.evaluate("navigator.serviceWorker.ready.then(() => true)")
+    tab(page, "mapa")
+    page.reload()
+    expect(page.locator("#eta strong")).to_be_visible()
+    page.context.set_offline(True)
+    try:
+        for view in ("mapa", "rutas", "analisis"):
+            tab(page, view)
+            page.reload(wait_until="domcontentloaded")
+            expect(page.locator("#" + view)).to_be_visible()
+    finally:
+        page.context.set_offline(False)
+
+
 def login(page: Page, username: str, password: str) -> None:
     """Identifica una cuenta en el servidor efímero."""
     page.fill("#login [name=email]", username+"@example.org")
@@ -211,6 +227,9 @@ def run(browser: Browser) -> None:
         try:
             demonstration(page, demo_url)
             print("OK demo, teclado, cuatro anchos, GPS ficticio, señal, analítica y validación")
+            if browser.browser_type.name == "chromium":
+                offline_reload(page)
+                print("OK recarga sin red de mapa, rutas y análisis")
             connected(page, api_url, password)
             assert not errors, errors
             print("OK WebSocket, pasajero, favoritos, administración, conductor y revocación")
