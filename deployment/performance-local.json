@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-17T15:20:07.851483+00:00",
+  "python": "3.12.16",
+  "method": "ASGITransport, SQLite, synthetic, local, 4 warmups excluded",
+  "paths": [
+    "/api/v1/transport/catalog",
+    "/api/v1/transport/snapshot",
+    "/api/v1/operations/catalog",
+    "/api/health"
+  ],
+  "concurrency": 6,
+  "requests": 120,
+  "statuses": {
+    "200": 120
+  },
+  "p50_ms": 21.15,
+  "p95_ms": 44.32,
+  "maximum_ms": 56.76,
+  "requests_per_second": 224.04
+}

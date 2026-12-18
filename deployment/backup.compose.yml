@@ -1,0 +1,38 @@
+# Complemento opcional de docker-compose.yml para una instalación local.
+services:
+  backup:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://movicaldas:${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD}@db:5432/movicaldas
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+    volumes:
+      - backups:/app/backups
+    command:
+      - sh
+      - -c
+      - |
+        umask 077
+        while true
+        do
+          if python -m movicaldas.infrastructure.database.backup backup --directory /app/backups
+          then
+            sleep 86400
+          else
+            echo 'Respaldo fallido. Se reintentará en 15 minutos.' >&2
+            sleep 900
+          fi
+        done
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from pathlib import Path; import time; exit(0 if any(p.stat().st_mtime > time.time() - 90000 and p.with_suffix('').is_file() for p in Path('/app/backups').glob('*.dump.json')) else 1)"
+      start_period: 10m
+      interval: 15m
+      timeout: 10s
+      retries: 2

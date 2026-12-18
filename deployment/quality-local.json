@@ -1,0 +1,465 @@
+{
+  "started_at": "2026-12-17T15:41:51.176457-05:00",
+  "platform": "Windows",
+  "python": "3.12.16",
+  "database": "SQLite",
+  "tools": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.18.0",
+    "mypy": "2.5.0",
+    "ruff": "0.17.7",
+    "httpx": "0.29.0",
+    "starlette": "1.10.0"
+  },
+  "results": {
+    "tests": 48,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 48,
+    "seconds": 31.715
+  },
+  "warning": "StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated.",
+  "coverage_scope": "src/movicaldas, statements only",
+  "coverage": {
+    "covered_lines": 1823,
+    "num_statements": 1856,
+    "missing_lines": 33,
+    "excluded_lines": 22,
+    "percent": 98.22
+  },
+  "modules": {
+    "src/movicaldas/analytics/metrics.py": {
+      "covered_lines": 91,
+      "num_statements": 91,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/analytics/router.py": {
+      "covered_lines": 9,
+      "num_statements": 9,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/application/accounts.py": {
+      "covered_lines": 57,
+      "num_statements": 57,
+      "missing_lines": 0,
+      "excluded_lines": 19,
+      "percent": 100.0
+    },
+    "src/movicaldas/bootstrap.py": {
+      "covered_lines": 86,
+      "num_statements": 88,
+      "missing_lines": 2,
+      "excluded_lines": 0,
+      "percent": 97.73
+    },
+    "src/movicaldas/domain/transport.py": {
+      "covered_lines": 26,
+      "num_statements": 26,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/infrastructure/database/backup.py": {
+      "covered_lines": 149,
+      "num_statements": 165,
+      "missing_lines": 16,
+      "excluded_lines": 0,
+      "percent": 90.3
+    },
+    "src/movicaldas/infrastructure/database/connection.py": {
+      "covered_lines": 30,
+      "num_statements": 31,
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent": 96.77
+    },
+    "src/movicaldas/infrastructure/database/identity.py": {
+      "covered_lines": 43,
+      "num_statements": 45,
+      "missing_lines": 2,
+      "excluded_lines": 0,
+      "percent": 95.56
+    },
+    "src/movicaldas/infrastructure/database/models.py": {
+      "covered_lines": 128,
+      "num_statements": 128,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/infrastructure/database/read_models.py": {
+      "covered_lines": 18,
+      "num_statements": 18,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/infrastructure/reports.py": {
+      "covered_lines": 41,
+      "num_statements": 42,
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent": 97.62
+    },
+    "src/movicaldas/infrastructure/security/credentials.py": {
+      "covered_lines": 23,
+      "num_statements": 23,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/infrastructure/security/limits.py": {
+      "covered_lines": 27,
+      "num_statements": 27,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/infrastructure/security/mailer.py": {
+      "covered_lines": 21,
+      "num_statements": 21,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/main.py": {
+      "covered_lines": 74,
+      "num_statements": 75,
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent": 98.67
+    },
+    "src/movicaldas/presentation/api/accounts.py": {
+      "covered_lines": 102,
+      "num_statements": 102,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/presentation/api/admin.py": {
+      "covered_lines": 152,
+      "num_statements": 152,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/presentation/api/dependencies.py": {
+      "covered_lines": 43,
+      "num_statements": 43,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/presentation/api/driver.py": {
+      "covered_lines": 90,
+      "num_statements": 90,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/presentation/api/operations.py": {
+      "covered_lines": 35,
+      "num_statements": 36,
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent": 97.22
+    },
+    "src/movicaldas/presentation/api/schemas.py": {
+      "covered_lines": 115,
+      "num_statements": 115,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/presentation/http_security.py": {
+      "covered_lines": 87,
+      "num_statements": 88,
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent": 98.86
+    },
+    "src/movicaldas/shared/config.py": {
+      "covered_lines": 50,
+      "num_statements": 50,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/simulator/catalog.py": {
+      "covered_lines": 69,
+      "num_statements": 69,
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent": 100.0
+    },
+    "src/movicaldas/simulator/engine.py": {
+      "covered_lines": 169,
+      "num_statements": 169,
+      "missing_lines": 0,
+      "excluded_lines": 3,
+      "percent": 100.0
+    },
+    "src/movicaldas/simulator/export.py": {
+      "covered_lines": 30,
+      "num_statements": 35,
+      "missing_lines": 5,
+      "excluded_lines": 0,
+      "percent": 85.71
+    },
+    "src/movicaldas/simulator/router.py": {
+      "covered_lines": 58,
+      "num_statements": 61,
+      "missing_lines": 3,
+      "excluded_lines": 0,
+      "percent": 95.08
+    }
+  },
+  "cases": [
+    {
+      "number": 1,
+      "name": "tests.integration.test_administration.test_reports_access_administration_and_audit",
+      "seconds": 2.23
+    },
+    {
+      "number": 2,
+      "name": "tests.integration.test_administration.test_catalog_and_synthetic_route_editing",
+      "seconds": 1.838
+    },
+    {
+      "number": 3,
+      "name": "tests.integration.test_administration.test_driver_operator_visibility_revocation_and_incident_review",
+      "seconds": 5.42
+    },
+    {
+      "number": 4,
+      "name": "tests.integration.test_recovery.test_upgrade_recovery_and_schema_downgrade",
+      "seconds": 1.461
+    },
+    {
+      "number": 5,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.007
+    },
+    {
+      "number": 6,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.005
+    },
+    {
+      "number": 7,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.01
+    },
+    {
+      "number": 8,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.012
+    },
+    {
+      "number": 9,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.01
+    },
+    {
+      "number": 10,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.007
+    },
+    {
+      "number": 11,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.009
+    },
+    {
+      "number": 12,
+      "name": "tests.integration.test_recovery.test_backup_rejects_unsupported_configuration",
+      "seconds": 0.007
+    },
+    {
+      "number": 13,
+      "name": "tests.integration.test_recovery.test_missing_input_does_not_create_database_or_invalid_archive",
+      "seconds": 0.01
+    },
+    {
+      "number": 14,
+      "name": "tests.integration.test_recovery.test_postgres_cli_arguments_and_safeguards",
+      "seconds": 0.036
+    },
+    {
+      "number": 15,
+      "name": "tests.integration.test_recovery.test_failed_postgres_command_does_not_expose_details",
+      "seconds": 0.021
+    },
+    {
+      "number": 16,
+      "name": "tests.integration.test_recovery.test_maintenance_cli_and_initial_user",
+      "seconds": 0.932
+    },
+    {
+      "number": 17,
+      "name": "tests.integration.test_transport_api.test_catalog_snapshot_and_nearby",
+      "seconds": 0.096
+    },
+    {
+      "number": 18,
+      "name": "tests.integration.test_transport_api.test_eta_selects_direction_and_excludes_unavailable_stops",
+      "seconds": 0.097
+    },
+    {
+      "number": 19,
+      "name": "tests.integration.test_transport_api.test_read_only_socket_receives_same_contract_and_rejects_messages",
+      "seconds": 0.081
+    },
+    {
+      "number": 20,
+      "name": "tests.integration.test_transport_api.test_socket_rejects_cross_origin_browser",
+      "seconds": 0.046
+    },
+    {
+      "number": 21,
+      "name": "tests.integration.test_transport_api.test_analysis_endpoints_label_their_source",
+      "seconds": 7.572
+    },
+    {
+      "number": 22,
+      "name": "tests.security.test_accounts.test_runtime_and_http_contract",
+      "seconds": 1.19
+    },
+    {
+      "number": 23,
+      "name": "tests.security.test_accounts.test_registration_rejects_missing_consent_mass_assignment_and_invalid_input",
+      "seconds": 1.139
+    },
+    {
+      "number": 24,
+      "name": "tests.security.test_accounts.test_csrf_rotation_favorites_and_profile_deletion",
+      "seconds": 1.759
+    },
+    {
+      "number": 25,
+      "name": "tests.security.test_accounts.test_password_recovery_one_time_and_revocation",
+      "seconds": 1.837
+    },
+    {
+      "number": 26,
+      "name": "tests.security.test_accounts.test_session_expiry_and_retention",
+      "seconds": 1.073
+    },
+    {
+      "number": 27,
+      "name": "tests.security.test_accounts.test_origin_validation_type_body_and_rate_limit",
+      "seconds": 0.679
+    },
+    {
+      "number": 28,
+      "name": "tests.security.test_accounts.test_production_requires_tls_and_hides_docs",
+      "seconds": 0.952
+    },
+    {
+      "number": 29,
+      "name": "tests.security.test_accounts.test_unavailable_storage_reports_generic_error",
+      "seconds": 0.144
+    },
+    {
+      "number": 30,
+      "name": "tests.security.test_boundaries.test_socket_requires_the_configured_origin",
+      "seconds": 0.522
+    },
+    {
+      "number": 31,
+      "name": "tests.security.test_boundaries.test_request_size_limit_also_covers_streams",
+      "seconds": 0.525
+    },
+    {
+      "number": 32,
+      "name": "tests.security.test_boundaries.test_mail_failure_keeps_address_and_token_out_of_logs",
+      "seconds": 0.004
+    },
+    {
+      "number": 33,
+      "name": "tests.security.test_boundaries.test_rate_limit_window_and_memory_bound",
+      "seconds": 0.002
+    },
+    {
+      "number": 34,
+      "name": "tests.security.test_boundaries.test_invalid_settings_fail_before_serving_traffic",
+      "seconds": 0.001
+    },
+    {
+      "number": 35,
+      "name": "tests.security.test_boundaries.test_invalid_settings_fail_before_serving_traffic",
+      "seconds": 0.001
+    },
+    {
+      "number": 36,
+      "name": "tests.security.test_boundaries.test_invalid_settings_fail_before_serving_traffic",
+      "seconds": 0.001
+    },
+    {
+      "number": 37,
+      "name": "tests.security.test_boundaries.test_invalid_settings_fail_before_serving_traffic",
+      "seconds": 0.001
+    },
+    {
+      "number": 38,
+      "name": "tests.security.test_boundaries.test_invalid_settings_fail_before_serving_traffic",
+      "seconds": 0.001
+    },
+    {
+      "number": 39,
+      "name": "tests.security.test_boundaries.test_database_url_translation",
+      "seconds": 0.004
+    },
+    {
+      "number": 40,
+      "name": "tests.unit.test_analytics.test_history_generation_is_ordered_and_seeded",
+      "seconds": 0.042
+    },
+    {
+      "number": 41,
+      "name": "tests.unit.test_analytics.test_aggregate_counts_and_model_metrics",
+      "seconds": 0.001
+    },
+    {
+      "number": 42,
+      "name": "tests.unit.test_analytics.test_public_data_export_matches_backend_logic",
+      "seconds": 0.14
+    },
+    {
+      "number": 43,
+      "name": "tests.unit.test_simulator.test_catalog_has_directional_geometry_and_no_official_facts",
+      "seconds": 0.007
+    },
+    {
+      "number": 44,
+      "name": "tests.unit.test_simulator.test_nearby_deduplicates_main_stop_and_sorts_geodesic_distance",
+      "seconds": 0.001
+    },
+    {
+      "number": 45,
+      "name": "tests.unit.test_simulator.test_snapshot_is_reproducible_and_positions_progress",
+      "seconds": 0.004
+    },
+    {
+      "number": 46,
+      "name": "tests.unit.test_simulator.test_stale_report_freezes_position_and_suppresses_arrivals",
+      "seconds": 0.002
+    },
+    {
+      "number": 47,
+      "name": "tests.unit.test_simulator.test_congestion_and_turnaround_occur_in_a_scene_sequence",
+      "seconds": 0.027
+    },
+    {
+      "number": 48,
+      "name": "tests.unit.test_simulator.test_semantically_invalid_simulation_time_is_rejected",
+      "seconds": 0.002
+    }
+  ]
+}
