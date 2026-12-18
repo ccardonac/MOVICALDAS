@@ -1,106 +1,268 @@
 <!doctype html>
 <html lang="es-CO">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b5cab">
-  <meta name="description" content="Explora rutas, paraderos y llegadas simuladas en Caldas, Antioquia. Prototipo académico interactivo de movilidad con datos sintéticos.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
-  <title>MOVICALDAS · Transporte en Caldas, Antioquia</title>
-  <link rel="icon" href="./logo.svg">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./vendor/leaflet.css">
-  <link rel="stylesheet" href="./app.css">
-  <script defer src="./vendor/leaflet.js"></script>
-  <script type="module" src="./app.js"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Ir al contenido</a>
-  <header>
-    <div class="shell top">
-      <a class="brand" href="#mapa"><img src="./logo.svg" width="44" height="44" alt=""><span>MOVI<b>CALDAS</b><small>Caldas, Antioquia</small></span></a>
-      <nav aria-label="Secciones">
-        <a href="#mapa">Mapa</a><a href="#rutas">Rutas</a><a href="#conductor">Conductor</a>
-        <a href="#empresa">Empresa</a><a href="#analisis">Análisis</a><a href="#validacion">Validación</a>
-        <a href="#admin" hidden id="admin-link">Administración</a>
-      </nav>
-      <div class="actions"><button id="theme" class="icon" aria-label="Cambiar tema" title="Cambiar tema"></button>
-      <button id="account" hidden>Mi cuenta</button></div>
-    </div>
-  </header>
-  <main id="main" class="shell" tabindex="-1">
-    <div class="intro"><div><h1 id="title">Explora tu ruta</h1><p id="subtitle">Selecciona el recorrido y el paradero donde esperas el bus.</p></div>
-      <div class="demo"><span></span>Demostración · Datos simulados</div></div>
-    <p id="status" role="status">Cargando recorridos…</p>
-    <noscript>Activa JavaScript para explorar el mapa y las rutas.</noscript>
-    <section id="mapa" class="view" hidden>
-      <div class="layout">
-        <aside class="panel planner">
-          <div class="head"><h2>Tu recorrido</h2><button id="favorite" class="icon" aria-label="Guardar ruta favorita" aria-pressed="false"></button></div>
-          <label>Ruta<select id="route"></select></label>
-          <div class="switch" aria-label="Sentido del recorrido" role="group"><button id="out" aria-pressed="true">Ida</button><button id="in" aria-pressed="false">Regreso</button></div>
-          <p id="way" class="muted"></p>
-          <label>Paradero de espera<select id="stop"></select></label>
-          <div id="eta"></div>
-          <div class="line-head"><h3>Paraderos</h3><span id="length" class="muted"></span></div>
-          <ol id="stops" class="stops"></ol>
-          <details><summary>Horarios, tarifa y empresa</summary><p id="schedule"></p></details>
-        </aside>
-        <div class="map-column">
-          <div class="map-wrap panel">
-            <div id="map" aria-label="Mapa interactivo de paraderos y vehículos" role="region"></div>
-            <div class="map-tools"><button id="fit" class="icon" title="Ajustar al recorrido" aria-label="Ajustar al recorrido"></button><button id="locate" class="icon" aria-label="Buscar paradero cercano" title="Buscar paradero cercano"></button></div>
-            <div id="legend"><span><i class="station"></i>Paradero</span><span><i class="selected"></i>Tu espera</span><span><i class="bus"></i>Bus</span></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b5cab" />
+    <meta
+      name="description"
+      content="Explora rutas, paraderos y llegadas simuladas en Caldas, Antioquia. Prototipo académico interactivo de movilidad con datos sintéticos."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <title>MOVICALDAS · Transporte en Caldas, Antioquia</title>
+    <link rel="icon" href="./logo.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./vendor/leaflet.css" />
+    <link rel="stylesheet" href="./app.css" />
+    <script defer src="./vendor/leaflet.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Ir al contenido</a>
+    <header>
+      <div class="shell top">
+        <a class="brand" href="#mapa"
+          ><img src="./logo.svg" width="44" height="44" alt="" /><span
+            >MOVI<b>CALDAS</b><small>Caldas, Antioquia</small></span
+          ></a
+        >
+        <nav aria-label="Secciones">
+          <a href="#mapa">Mapa</a><a href="#rutas">Rutas</a><a href="#conductor">Conductor</a>
+          <a href="#empresa">Empresa</a><a href="#analisis">Análisis</a
+          ><a href="#validacion">Validación</a>
+          <a href="#admin" hidden id="admin-link">Administración</a>
+        </nav>
+        <div class="actions">
+          <button id="theme" class="icon" aria-label="Cambiar tema" title="Cambiar tema"></button>
+          <button id="account" hidden>Mi cuenta</button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="shell" tabindex="-1">
+      <div class="intro">
+        <div>
+          <h1 id="title">Explora tu ruta</h1>
+          <p id="subtitle">Selecciona el recorrido y el paradero donde esperas el bus.</p>
+        </div>
+        <div class="demo"><span></span>Demostración · Datos simulados</div>
+      </div>
+      <p id="status" role="status">Cargando recorridos…</p>
+      <noscript>Activa JavaScript para explorar el mapa y las rutas.</noscript>
+      <section id="mapa" class="view" hidden>
+        <div class="layout">
+          <aside class="panel planner">
+            <div class="head">
+              <h2>Tu recorrido</h2>
+              <button
+                id="favorite"
+                class="icon"
+                aria-label="Guardar ruta favorita"
+                aria-pressed="false"
+              ></button>
+            </div>
+            <label>Ruta<select id="route"></select></label>
+            <div class="switch" aria-label="Sentido del recorrido" role="group">
+              <button id="out" aria-pressed="true">Ida</button
+              ><button id="in" aria-pressed="false">Regreso</button>
+            </div>
+            <p id="way" class="muted"></p>
+            <label>Paradero de espera<select id="stop"></select></label>
+            <div id="eta"></div>
+            <div class="line-head">
+              <h3>Paraderos</h3>
+              <span id="length" class="muted"></span>
+            </div>
+            <ol id="stops" class="stops"></ol>
+            <details>
+              <summary>Horarios, tarifa y empresa</summary>
+              <p id="schedule"></p>
+            </details>
+          </aside>
+          <div class="map-column">
+            <div class="map-wrap panel">
+              <div
+                id="map"
+                aria-label="Mapa interactivo de paraderos y vehículos"
+                role="region"
+              ></div>
+              <div class="map-tools">
+                <button
+                  id="fit"
+                  class="icon"
+                  title="Ajustar al recorrido"
+                  aria-label="Ajustar al recorrido"
+                ></button
+                ><button
+                  id="locate"
+                  class="icon"
+                  aria-label="Buscar paradero cercano"
+                  title="Buscar paradero cercano"
+                ></button>
+              </div>
+              <div id="legend">
+                <span><i class="station"></i>Paradero</span
+                ><span><i class="selected"></i>Tu espera</span><span><i class="bus"></i>Bus</span>
+              </div>
+            </div>
+            <p id="nearby" role="status"></p>
+            <div class="panel fleet">
+              <div class="head">
+                <h2>Vehículos en la ruta</h2>
+                <button id="pause" class="quiet">Pausar</button>
+              </div>
+              <p id="clock" class="muted"></p>
+              <div id="vehicles"></div>
+              <p id="news"></p>
+            </div>
           </div>
-          <p id="nearby" role="status"></p>
-          <div class="panel fleet"><div class="head"><h2>Vehículos en la ruta</h2><button id="pause" class="quiet">Pausar</button></div><p id="clock" class="muted"></p><div id="vehicles"></div><p id="news"></p></div>
         </div>
-      </div>
-    </section>
-    <section id="rutas" class="view" hidden>
-      <form class="panel search" id="search">
-        <label>Origen<input id="origin" list="stop-names" placeholder="Ej. Parque Principal" maxlength="80"></label>
-        <label>Destino<input id="destination" list="stop-names" placeholder="Ej. Hospital" maxlength="80"></label>
-        <datalist id="stop-names"></datalist>
-        <button class="primary">Buscar</button><button type="reset">Limpiar</button>
-      </form>
-      <div class="head"><h2>Recorridos disponibles</h2><label class="check"><input type="checkbox" id="favorites-only">Solo favoritas</label></div>
-      <div id="matches" class="cards" aria-live="polite"></div>
-      <div id="catalog-extra"></div>
-    </section>
-    <section id="empresa" class="view" hidden><div id="business"></div><div id="operator-view"></div></section>
-    <section id="conductor" class="view" hidden>
-      <div class="cards two">
-        <div class="panel"><h2>Simular un recorrido</h2>
-          <label>Vehículo de prueba<select id="test-bus"></select></label>
-          <p id="test-route" class="muted"></p>
-          <div class="actions wrap"><button class="primary" id="begin">Iniciar recorrido</button><button id="lose" disabled>Interrumpir señal</button><button id="end" disabled>Finalizar</button></div>
-          <p id="driver-state" role="status">Selecciona un vehículo de la simulación para practicar.</p>
+      </section>
+      <section id="rutas" class="view" hidden>
+        <form class="panel search" id="search">
+          <label
+            >Origen<input
+              id="origin"
+              list="stop-names"
+              placeholder="Ej. Parque Principal"
+              maxlength="80"
+          /></label>
+          <label
+            >Destino<input
+              id="destination"
+              list="stop-names"
+              placeholder="Ej. Hospital"
+              maxlength="80"
+          /></label>
+          <datalist id="stop-names"></datalist>
+          <button class="primary">Buscar</button><button type="reset">Limpiar</button>
+        </form>
+        <div class="head">
+          <h2>Recorridos disponibles</h2>
+          <label class="check"><input type="checkbox" id="favorites-only" />Solo favoritas</label>
         </div>
-        <div class="panel"><h2>Vigencia de la señal</h2><p>Este ejercicio sigue una unidad del simulador. Si interrumpes el reporte, su posición vence, deja de aparecer en el mapa y se excluye del conteo de vehículos activos.</p><p>La prueba se ejecuta en esta pestaña. Puedes inspeccionarla también en el <a href="#empresa">panel de empresa</a>.</p></div>
+        <div id="matches" class="cards" aria-live="polite"></div>
+        <div id="catalog-extra"></div>
+      </section>
+      <section id="empresa" class="view" hidden>
+        <div id="business"></div>
+        <div id="operator-view"></div>
+      </section>
+      <section id="conductor" class="view" hidden>
+        <div class="cards two">
+          <div class="panel">
+            <h2>Simular un recorrido</h2>
+            <label>Vehículo de prueba<select id="test-bus"></select></label>
+            <p id="test-route" class="muted"></p>
+            <div class="actions wrap">
+              <button class="primary" id="begin">Iniciar recorrido</button
+              ><button id="lose" disabled>Interrumpir señal</button
+              ><button id="end" disabled>Finalizar</button>
+            </div>
+            <p id="driver-state" role="status">
+              Selecciona un vehículo de la simulación para practicar.
+            </p>
+          </div>
+          <div class="panel">
+            <h2>Vigencia de la señal</h2>
+            <p>
+              Este ejercicio sigue una unidad del simulador. Si interrumpes el reporte, su posición
+              vence, deja de aparecer en el mapa y se excluye del conteo de vehículos activos.
+            </p>
+            <p>
+              La prueba se ejecuta en esta pestaña. Puedes inspeccionarla también en el
+              <a href="#empresa">panel de empresa</a>.
+            </p>
+          </div>
+        </div>
+        <div id="driver-work"></div>
+      </section>
+      <section id="analisis" class="view" hidden><div id="insights"></div></section>
+      <section id="validacion" class="view" hidden>
+        <form class="panel narrow" id="survey">
+          <h2>Prueba de usabilidad</h2>
+          <p>
+            Marca las tareas que completaste. Las que dejes sin marcar se registrarán como
+            pendientes.
+          </p>
+          <label class="check"
+            ><input type="checkbox" name="route" />Elegí una ruta y su sentido.</label
+          >
+          <label class="check"
+            ><input type="checkbox" name="stop" />Identifiqué mi paradero en el mapa.</label
+          >
+          <label class="check"
+            ><input type="checkbox" name="eta" />Entendí el tiempo estimado de llegada.</label
+          >
+          <label
+            >Participé como<select name="role">
+              <option>Pasajero</option>
+              <option>Conductor</option>
+              <option>Empresa</option>
+              <option>Otro</option>
+            </select></label
+          >
+          <div class="pair">
+            <label>Facilidad de uso (1 a 5)<select name="ease" required></select></label
+            ><label>Utilidad (1 a 5)<select name="utility" required></select></label>
+          </div>
+          <label
+            >¿La usarías con datos reales?<select name="intent" required>
+              <option value="">Selecciona</option>
+              <option>Sí</option>
+              <option>Tal vez</option>
+              <option>No</option>
+            </select></label
+          >
+          <label
+            >¿Qué mejorarías? Evita incluir datos personales.<textarea
+              name="comment"
+              rows="3"
+              maxlength="300"
+            ></textarea>
+          </label>
+          <label class="check"
+            ><input type="checkbox" name="review" required />Confirmo que revisé las tareas
+            marcadas.</label
+          >
+          <label class="check"
+            ><input type="checkbox" name="consent" required />Participo voluntariamente y autorizo
+            generar el registro local. El archivo queda en mi dispositivo.</label
+          >
+          <button class="primary">Descargar respuestas en JSON</button>
+          <p role="status" id="survey-status"></p>
+        </form>
+      </section>
+      <section id="cuenta" class="view" hidden></section>
+      <section id="admin" class="view" hidden></section>
+      <dialog id="location-prompt">
+        <form method="dialog">
+          <h2>Encuentra tu paradero</h2>
+          <p>
+            Usaremos tu ubicación una vez para calcular distancias en este dispositivo. El mapa
+            consulta teselas de OpenStreetMap para la zona visible.
+          </p>
+          <p><a href="./docs/legal/geolocalizacion/">Uso de geolocalización</a></p>
+          <div class="actions wrap">
+            <button value="cancel">Cancelar</button
+            ><button value="allow" class="primary">Usar mi ubicación</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <footer class="shell">
+      <div>MOVICALDAS · Proyecto académico de Camilo Cardona Calvo</div>
+      <div class="actions wrap">
+        <a href="./docs/">Documentación</a><a href="./docs/legal/privacidad/">Privacidad</a
+        ><a href="./docs/legal/terminos/">Términos</a><a href="./docs/legal/cookies/">Cookies</a
+        ><a href="https://github.com/ccardonac/MOVICALDAS">GitHub</a>
       </div>
-      <div id="driver-work"></div>
-    </section>
-    <section id="analisis" class="view" hidden><div id="insights"></div></section>
-    <section id="validacion" class="view" hidden>
-      <form class="panel narrow" id="survey">
-        <h2>Prueba de usabilidad</h2><p>Marca las tareas que completaste. Las que dejes sin marcar se registrarán como pendientes.</p>
-        <label class="check"><input type="checkbox" name="route">Elegí una ruta y su sentido.</label>
-        <label class="check"><input type="checkbox" name="stop">Identifiqué mi paradero en el mapa.</label>
-        <label class="check"><input type="checkbox" name="eta">Entendí el tiempo estimado de llegada.</label>
-        <label>Participé como<select name="role"><option>Pasajero</option><option>Conductor</option><option>Empresa</option><option>Otro</option></select></label>
-        <div class="pair"><label>Facilidad de uso (1 a 5)<select name="ease" required></select></label><label>Utilidad (1 a 5)<select name="utility" required></select></label></div>
-        <label>¿La usarías con datos reales?<select name="intent" required><option value="">Selecciona</option><option>Sí</option><option>Tal vez</option><option>No</option></select></label>
-        <label>¿Qué mejorarías? Evita incluir datos personales.<textarea name="comment" rows="3" maxlength="300"></textarea></label>
-        <label class="check"><input type="checkbox" name="review" required>Confirmo que revisé las tareas marcadas.</label>
-        <label class="check"><input type="checkbox" name="consent" required>Participo voluntariamente y autorizo generar el registro local. El archivo queda en mi dispositivo.</label>
-        <button class="primary">Descargar respuestas en JSON</button><p role="status" id="survey-status"></p>
-      </form>
-    </section>
-    <section id="cuenta" class="view" hidden></section>
-    <section id="admin" class="view" hidden></section>
-    <dialog id="location-prompt"><form method="dialog"><h2>Encuentra tu paradero</h2><p>Usaremos tu ubicación una vez para calcular distancias en este dispositivo. El mapa consulta teselas de OpenStreetMap para la zona visible.</p><p><a href="./docs/legal/geolocalizacion/">Uso de geolocalización</a></p><div class="actions wrap"><button value="cancel">Cancelar</button><button value="allow" class="primary">Usar mi ubicación</button></div></form></dialog>
-  </main>
-  <footer class="shell"><div>MOVICALDAS · Proyecto académico de Camilo Cardona Calvo</div><div class="actions wrap"><a href="./docs/">Documentación</a><a href="./docs/legal/privacidad/">Privacidad</a><a href="./docs/legal/terminos/">Términos</a><a href="./docs/legal/cookies/">Cookies</a><a href="https://github.com/ccardonac/MOVICALDAS">GitHub</a></div><p>Los trazados, las posiciones y los tiempos son ilustrativos. Consulta al operador para planificar un viaje real.</p></footer>
-</body>
+      <p>
+        Los trazados, las posiciones y los tiempos son ilustrativos. Consulta al operador para
+        planificar un viaje real.
+      </p>
+    </footer>
+  </body>
 </html>
