@@ -5,7 +5,7 @@ MOVICALDAS reúne recorridos, paraderos, posiciones de vehículos y estimaciones
 
 | Quiero | Ver |
 | --- | --- |
-| Revisar pruebas, versión y entregables | [Informe ejecutivo](informe.md) |
+| Revisar pruebas, versión y entregables | [Informe ejecutivo](informe.md) · [Descargar PDF](informe-ejecutivo.pdf) |
 | Explorar rutas y vehículos | [Demostración pública](https://ccardonac.github.io/MOVICALDAS/) |
 | Preparar, operar o sustentar la aplicación | [Manuales de MOVICALDAS](manuals/index.md) |
 | Entender decisiones y dependencias | [Arquitectura](architecture/index.md) y [decisiones](adr/index.md) |

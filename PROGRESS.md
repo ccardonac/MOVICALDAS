@@ -16,6 +16,8 @@
 - **Fase 14.** Ocho manuales con versiones Markdown, Word y PDF. Se contrastaron títulos y paginación. Se preservan los documentos académicos originales fuera del repositorio.
 - **Fases 15 a 18.** Repositorio independiente, integración destacada en el portafolio y flujo en GitHub Actions. Revisar la [última ejecución](https://github.com/ccardonac/MOVICALDAS/actions/workflows/pages.yml) y el [informe](docs/informe.md) antes de retomar.
 
+- **Comprobación de publicación.** En la [ejecución de integración](https://github.com/ccardonac/MOVICALDAS/actions/runs/50210325666) se verificaron PostgreSQL con PostGIS 3.5, recuperación de 30 paraderos y dos índices GiST, Docker Compose, Chromium 160 y Firefox 162 en Linux. La [tarjeta del portafolio](https://ccardonac.github.io/portafolio-camilo-cardona/ingenieria-software/#movicaldas) pasó las pruebas desde la URL pública. Los 16 archivos PDF y Word descargados desde GitHub Pages coincidieron por SHA-256 con los originales preparados.
+
 ### Siguiente iteración
 
 Mantener el despliegue público limitado a GitHub Pages. Antes del piloto se requieren fuentes de transporte y permisos verificables, revisión de protección de datos, evaluación de accesibilidad con usuarios y calibración en campo. Validar un proveedor SMTP con datos ficticios en una instalación de prueba. Evaluar la migración de TestClient por el aviso de obsolescencia de Starlette.
