@@ -1,0 +1,98 @@
+name: Calidad y publicación
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: movicaldas-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    name: Python, PostGIS y navegador
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: read
+    env:
+      PYTHONPATH: src
+      MOVICALDAS_ENV: test
+    services:
+      postgis:
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_DB: movicaldas_ci
+          POSTGRES_USER: movicaldas
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U movicaldas -d movicaldas_ci"
+          --health-interval 5s --health-timeout 4s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar entorno
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip check
+      - name: Calidad y regresión
+        run: |
+          ruff check src tests scripts
+          mypy src
+          pytest -q --cov=movicaldas --cov-report=term-missing --cov-fail-under=85
+      - name: Migrar, consultar y recuperar PostgreSQL
+        env:
+          DATABASE_URL: postgresql+psycopg://movicaldas:${{ github.run_id }}-${{ github.run_attempt }}-ci@127.0.0.1:5432/movicaldas_ci
+        run: |
+          pg_dump --version
+          python -m alembic upgrade head
+          python scripts/check_postgis.py
+      - name: Probar navegador y API local
+        run: |
+          python -m playwright install --with-deps chromium firefox
+          python tests/e2e/browser.py --browser chromium
+          python tests/e2e/browser.py --browser firefox
+      - name: Verificar Compose en instalación aislada
+        run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 32)"
+          docker compose config --quiet
+          docker compose up --build -d --wait --wait-timeout 120
+          curl --fail http://127.0.0.1:8000/api/health
+          docker compose exec -T app python -m movicaldas.bootstrap seed
+          docker compose down
+      - name: Auditar dependencias de ejecución
+        run: pip-audit -r requirements.txt --progress-spinner off
+      - name: Preparar edición pública
+        if: github.event_name != 'pull_request'
+        run: |
+          python -c "import shutil; shutil.copytree('web', 'dist')"
+          python -m mkdocs build --strict -d dist/docs
+          python -m zipfile -c dist/manuales.zip docs/manuals docs/img docs/diagrams
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    name: Publicar demostración y documentación
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
